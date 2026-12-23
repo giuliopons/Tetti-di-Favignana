@@ -1,4 +1,4 @@
-# E se ci fossero pannelli su ogni tetto di Favignana?
+# Quanta elettricità di Favignana può arrivare dai tetti?
 
 **Pagina interattiva, con tabelle e fonti: https://giuliopons.github.io/Tetti-di-Favignana/**
 
@@ -8,22 +8,25 @@ L'obiettivo è capire quanta parte dei consumi elettrici dell'isola potrebbe ven
 
 ## Il risultato
 
-Con tutti i tetti accesi e batterie in casa, il sole coprirebbe circa il 76% dei consumi annui: tra il 68 e il 90% secondo le ipotesi su pannelli, resa e consumi.
+Con i pannelli su tutti i tetti considerati, la quota di elettricità coperta dal sole dipende molto dalle ipotesi. La pagina propone tre scenari, tutti con 14,6 GWh di consumi l'anno e 1,5 kWh di batterie condivise per ogni kW di pannelli.
 
-| Tetti accesi | Consumi coperti dal sole | Energia dei tetti che va sprecata |
-|---|---|---|
-| 10% | 11% | 0% |
-| 30% | 33% | 2% |
-| 50% | 49% | 12% |
-| 100% | 76% | 31% |
+| Scenario | Potenza sui tetti | Centrale a gasolio | Coperto dal sole | Energia dei tetti non usata |
+|---|---|---|---|---|
+| Prudente | 6 MW (Politecnico di Milano, 2026) | sempre accesa, almeno 500 kW | 46% | 24% |
+| Intermedio | 9,5 MW (dalla stima SEA, 2016) | può spegnersi | 70% | 27% |
+| Favorevole | 15,3 MW (dallo studio Energies, 2022), resa più alta | può spegnersi | 87% | 47% |
 
-Le due percentuali misurano cose diverse e non sommano a 100. La prima è la quota dei consumi dell'isola, la seconda è la quota di quanto producono i tetti.
+Gli scenari non sono un margine di errore e non sono previsioni: mostrano quanto il risultato dipende dalle ipotesi. Tutti i parametri si possono cambiare nella pagina.
 
-## Perché non si arriva al 100%, se c'è energia sprecata
+Le ultime due colonne misurano cose diverse e non sommano a 100. La prima è la quota dei consumi dell'isola, la seconda è la quota di quanto producono i tetti.
 
-Perché l'energia avanza nei momenti sbagliati. A mezzogiorno se ne produce troppa, la notte manca. Le batterie spostano energia dal giorno alla sera, ma non dalla primavera all'estate: ad aprile avanza quasi metà della produzione, ad agosto i tetti producono meno di quanto l'isola consuma.
+"Tutti i tetti" vuol dire qualche pannello su ogni tetto, non tetti coperti per intero: i pannelli occuperebbero circa l'11, il 17 e il 28% della superficie nei tre scenari.
 
-Le batterie contano molto. Senza, la copertura si ferma al 45%. Con la centrale a gasolio sempre accesa ad almeno 500 kW si scende dal 76 al 55%.
+## Perché non si arriva al 100%, se c'è energia non usata
+
+Perché l'energia avanza nei momenti sbagliati. A mezzogiorno se ne produce troppa, la notte manca. Le batterie spostano energia dal giorno alla sera, ma non dalla primavera all'estate: nello scenario intermedio ad aprile avanza circa il 40% della produzione, ad agosto i tetti producono meno di quanto l'isola consuma.
+
+Batterie e centrale contano molto. Nello scenario intermedio, senza batterie si scende dal 70 al 44%. Con la centrale sempre accesa ad almeno 500 kW si scende al 56%.
 
 ## I tetti
 
@@ -33,14 +36,22 @@ Nel conto entrano 2.698 sagome tra 20 e 600 m². Il Catasto non dice qui quali s
 
 ## I limiti
 
-- L'andamento dei consumi nelle 24 ore e l'alternanza di giorni sereni e nuvolosi sono ipotesi, non misure.
+- L'andamento dei consumi nelle 24 ore e l'alternanza di giorni sereni e nuvolosi sono ipotesi, non misure. I periodi lunghi di maltempo non sono rappresentati.
+- Le batterie lavorano come un'unica riserva condivisa e l'energia si scambia liberamente tra le case: è un'ipotesi favorevole.
+- Ogni tetto riceve la stessa potenza per metro quadro: orientamento, ombre, stato dei tetti e impianti già presenti non sono verificati uno per uno.
+- Non sono valutati i lavori sulla rete e la stabilità elettrica con la centrale spenta.
 - Tutta l'isola è area protetta: molti tetti, soprattutto in centro, potrebbero richiedere autorizzazioni o non essere ammessi.
-- Non sono valutati lo stato dei tetti, le ombre, i lavori sulla rete e la stabilità elettrica con la centrale spenta.
+- Le fonti non concordano su consumi e potenza installabile. La pagina riporta i valori trovati e quelli usati.
 
 ## I file
 
 - `index.html`: la pagina, con il modello di calcolo
 - `tetti.js`: le sagome dei tetti e la linea di costa
+- `strumenti/estrai_tetti.py`: lo script che ricava `tetti.js` dalle immagini catastali
+- `strumenti/riquadri.csv`: i riquadri della mappa, con l'indirizzo di ciascuna immagine
+- `strumenti/costa.json`: la linea di costa
+
+Lo script ricostruisce esattamente `tetti.js` a partire dalle immagini usate per la pagina, che non sono incluse. Erano schermate JPEG ridotte all'80%: partendo dalle immagini originali del servizio i valori possono cambiare di poco. Il riquadro 18, tutto mare, non è stato usato.
 
 ## Attribuzioni
 
